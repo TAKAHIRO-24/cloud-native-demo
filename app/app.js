@@ -2,7 +2,7 @@ const express = require('express');
 const os = require('os');
 const app = express();
 const PORT = 3000;
-const VERSION = 'v2';
+const VERSION = 'v1';
 
 // トップページ：バージョンと、応答したPod名を表示
 app.get('/', (req, res) => {
@@ -26,8 +26,8 @@ app.get('/heavy', (req, res) => {
 
 // Kubernetesが「このアプリは元気か」を確認するためのURL
 app.get('/healthz', (req, res) => {
-//  res.send('OK');
-   res.status(500).send('NG');
+  res.send('OK');
+//   res.status(500).send('NG');
 });
 
 app.listen(PORT, () => {
